@@ -141,8 +141,12 @@ HTML;
 			return [];
 		}
 
-		// Q23 is Kotus
-		if ( $this->getPropertyValueQid( $producerStatements[0] ) !== 'Q23' ) {
+		$group = match ( $this->getPropertyValueQid( $producerStatements[0] ) ) {
+			'Q23' => 'Kotus',
+			'Q33' => 'SLS',
+			default => null,
+		};
+		if ( $group === null ) {
 			return [];
 		}
 
@@ -165,7 +169,6 @@ HTML;
 
 		$collection = $this->getPropertyValueQid( $collectionStatements[0] );
 
-		$group = 'Kotus';
 		$images = [];
 
 		$P10029 = new NumericPropertyId( 'P10029' );
@@ -206,7 +209,7 @@ HTML;
 				}
 
 				$name = $nlSnak->getDataValue()->getValue();
-				if ( $collection === 'Q34' ) {
+				if ( $group === 'Kotus' && $collection === 'Q34' ) {
 					// 1-kokoelma
 					$name = mb_strtoupper( $name );
 					$name = str_replace( 'KOTUS-', 'kotus-', $name );
